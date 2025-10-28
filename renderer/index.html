@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: https://a.espncdn.com https://site.api.espn.com https://sports.core.api.espn.com; img-src 'self' data: https://a.espncdn.com; media-src 'self' data: file:; connect-src 'self' https://site.api.espn.com https://sports.core.api.espn.com https://a.espncdn.com;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Football Scores</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <div class="titlebar" id="titlebar">
+    <div class="drag-region">
+      <div class="app-title">Football Scores</div>
+      <div class="window-controls">
+        <button class="win-btn" id="min-btn" title="Minimieren">—</button>
+        <button class="win-btn" id="max-btn" title="Maximieren">⬜</button>
+        <button class="win-btn close" id="close-btn" title="Schließen">×</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="colorbar" class="colorbar">
+
+  <header class="app-header">
+    <div class="title">
+      <img src="./assets/icon.png" class="logo" alt="logo"/>
+      <h1>Football Scores</h1>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="games">Spiele</button>
+      <button class="tab-btn" data-tab="standings">Standings & Stats</button>
+      <button class="tab-btn" data-tab="settings">Einstellungen</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-games" class="tab active">
+      <div class="toolbar">
+        <div class="filters">
+          <label>Woche:
+            <select id="week-select"></select>
+          </label>
+          <label>Phase:
+            <select id="phase-select">
+              <option value="2">Regular Season</option>
+              <option value="3">Playoffs</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="fav-only"/> Nur Lieblingsteam</label>
+          <button id="refresh-btn">Aktualisieren</button>
+        </div>
+        <div class="search">
+          <input id="search" placeholder="Suche Team/Ort…"/>
+        </div>
+      </div>
+      <div id="games-list" class="games-list"></div>
+    </section>
+
+    <section id="tab-standings" class="tab">
+      <div class="standings-toolbar">
+        <button id="reload-standings">Neu laden</button>
+      </div>
+      <div id="standings" class="standings"></div>
+    </section>
+
+    <section id="tab-settings" class="tab">
+      <h2>Lieblingsteam</h2>
+      <div id="fav-team-picker" class="fav-picker">
+        <select id="fav-team-select"></select>
+        <button id="save-fav">Speichern</button>
+      </div>
+      <p class="hint">Beim ersten Start bitte Lieblingsteam wählen. Danach kannst du in der Spiel-Liste mit „Nur Lieblingsteam“ filtern.</p>
+      <h2>Touchdown-Videos</h2>
+      <div id="td-info" class="td-info"></div>
+      <h2>App-Icon</h2>
+      <p class="hint">Icons liegen in <code>renderer/assets/icons</code>. Du kannst die PNGs ersetzen.</p>
+    </section>
+  </main>
+
+  <div id="game-overlay" class="overlay hidden full">
+    <div class="overlay-content">
+      <div class="overlay-header">
+        <button id="close-overlay">Zurück</button>
+        <button id="toggle-field">Spielfeld ein/aus</button>
+        <div class="grow"></div>
+        <button id="toggle-full">Vollbild</button>
+      </div>
+
+      <div id="live-card" class="live-card">
+        <div class="teams">
+          <div class="team home">
+            <img class="team-logo" id="home-logo" src="" alt="home"/>
+            <div>
+              <div class="team-name" id="home-name"></div>
+              <div class="team-record" id="home-record"></div>
+            </div>
+            <div class="score" id="home-score">0</div>
+          </div>
+          <div class="center-info">
+            <div id="phase-badge" class="badge">REG</div>
+            <div id="primetime-badge" class="badge" style="display:none"></div>
+            <div class="clock">
+              <span id="status-text">-</span>
+              <span id="clock-text"></span>
+            </div>
+            <div id="flag" class="flag hidden">FLAG</div>
+          </div>
+          <div class="team away">
+            <div class="score" id="away-score">0</div>
+            <div>
+              <div class="team-name" id="away-name"></div>
+              <div class="team-record" id="away-record"></div>
+            </div>
+            <img class="team-logo" id="away-logo" src="" alt="away"/>
+          </div>
+        </div>
+
+        <div class="meta">
+          <div id="down-dist">Down & Distance: –</div>
+          <div id="last-play">Letzter Spielzug: –</div>
+        </div>
+
+        <div id="big-countdown" class="big-countdown hidden">00:00:00</div>
+        <div id="field-wrap" class="field-wrap hidden">
+          <canvas id="field" width="1400" height="260"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <video id="td-video" class="td-video hidden" autoplay muted></video>
+  </div>
+
+  <div id="onboarding" class="onboarding hidden">
+    <div class="onboarding-card">
+      <h2>Willkommen! Wähle dein Lieblingsteam</h2>
+      <div class="fav-picker">
+        <select id="onb-fav-team"></select>
+        <button id="onb-save">Fertig</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

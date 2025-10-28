@@ -1,0 +1,54 @@
+{
+  "name": "football-scores",
+  "author": "SchmittDEV",
+  "version": "2.0.0",
+  "description": "Perfekter Begleiter in der NFL Season!",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win:portable": "electron-builder -w portable",
+    "dist:win:appx": "electron-builder -w appx",
+    "dist:win:all": "electron-builder -w portable,appx"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "SchmittDEV.AmericanFootballScores",
+    "productName": "American Football Scores",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "media", "to": "media" }
+    ],
+    "asar": true,
+    "win": {
+      "icon": "renderer/assets/icons/app-icon-512.png",
+      "target": ["portable", "appx"]
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.exe"
+    },
+    "appx": {
+      "artifactName": "${productName}-${version}.appx",
+      "displayName": "American Football Scores",
+      "identityName": "SchmittDEV.AmericanFootballScores",
+      "publisher": "CN=1D412E2B-C3F4-4407-8580-8E33FA1EF50F",
+      "publisherDisplayName": "SchmittDEV",
+      "backgroundColor": "#0b0f14",
+      "languages": ["en-US", "de-DE"]
+    }
+  }
+}

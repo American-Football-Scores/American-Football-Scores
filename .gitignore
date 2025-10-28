@@ -1,0 +1,45 @@
+
+---
+
+# .gitignore
+
+```gitignore
+# Node & OS
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.package-lock.json.swp
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Build artifacts
+dist/
+out/
+build/
+release/
+
+# Electron cache/temp
+*.asar
+*.map
+
+# Test/coverage/logs
+coverage/
+*.log
+logs/
+
+# Env/config (keep if you add one)
+.env
+.env.local
+
+# DO NOT ignore the media folder; we want it in git
+# (If you ever had a global rule, override it explicitly)
+!media/
+!media/touchdowns/
+# Keep all files in media, including .mp4
